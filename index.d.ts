@@ -114,6 +114,42 @@ export type Options = {
 	readonly preserveLeadingUnderscore?: boolean;
 
 	/**
+	If your string ends with an underscore, it will be preserved in the slugified string.
+
+	@default false
+
+	@example
+	```
+	import slugify from '@sindresorhus/slugify';
+
+	slugify('foo_bar_');
+	//=> 'foo-bar'
+
+	slugify('foo_bar_', {preserveTrailingUnderscore: true});
+	//=> 'foo-bar_'
+	```
+	*/
+	readonly preserveTrailingUnderscore?: boolean;
+
+	/**
+	If your string starts with a dash, it will be preserved in the slugified string.
+
+	@default false
+
+	@example
+	```
+	import slugify from '@sindresorhus/slugify';
+
+	slugify('-foo bar');
+	//=> 'foo-bar'
+
+	slugify('-foo bar', {preserveLeadingDash: true});
+	//=> '-foo-bar'
+	```
+	*/
+	readonly preserveLeadingDash?: boolean;
+
+	/**
 	If your string ends with a dash, it will be preserved in the slugified string.
 
 	For example, using slugify on an input field would allow for validation while not preventing the user from writing a slug.
@@ -289,3 +325,19 @@ export type CountableSlugify = {
 };
 
 export function slugifyWithCounter(): CountableSlugify;
+
+/**
+Slugify an array of strings with a shared counter, so duplicate inputs receive a numbered suffix. Empty slugs are dropped.
+
+@param strings - Input strings to normalize into slugs.
+@param options - Optional slugify settings.
+
+@example
+```
+import {slugifyMany} from '@sindresorhus/slugify';
+
+slugifyMany(['Foo Bar', 'foo bar', 'Baz!']);
+//=> ['foo-bar', 'foo-bar-2', 'baz']
+```
+*/
+export function slugifyMany(strings: readonly string[], options?: Options): string[];

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import slugify, {slugifyWithCounter} from './index.js';
+import slugify, {slugifyWithCounter, slugifyMany} from './index.js';
 
 test('main', () => {
 	assert.equal(slugify('Foo Bar'), 'foo-bar');
@@ -133,6 +133,8 @@ test('options set to `undefined` use the defaults', () => {
 		decamelize: undefined,
 		customReplacements: undefined,
 		preserveLeadingUnderscore: undefined,
+		preserveTrailingUnderscore: undefined,
+		preserveLeadingDash: undefined,
 		preserveTrailingDash: undefined,
 		preserveCharacters: undefined,
 		transliterate: undefined,
@@ -529,6 +531,26 @@ test('trailing dash', () => {
 	assert.equal(slugify('foo-bar -', {preserveTrailingDash: true}), 'foo-bar-');
 	assert.equal(slugify('foo-bar - ', {preserveTrailingDash: true}), 'foo-bar');
 	assert.equal(slugify('foo-bar ', {preserveTrailingDash: true}), 'foo-bar');
+});
+
+test('trailing underscore', () => {
+	assert.equal(slugify('foo bar_', {preserveTrailingUnderscore: true}), 'foo-bar_');
+	assert.equal(slugify('foo_bar_', {preserveTrailingUnderscore: true}), 'foo-bar_');
+	assert.equal(slugify('foo-bar__', {preserveTrailingUnderscore: true}), 'foo-bar_');
+	// Default: a trailing underscore is still stripped.
+	assert.equal(slugify('foo bar_'), 'foo-bar');
+});
+
+test('leading dash', () => {
+	assert.equal(slugify('-foo bar', {preserveLeadingDash: true}), '-foo-bar');
+	assert.equal(slugify('-foo-bar', {preserveLeadingDash: true}), '-foo-bar');
+	// Default: a leading dash is still stripped.
+	assert.equal(slugify('-foo bar'), 'foo-bar');
+});
+
+test('slugifyMany', () => {
+	assert.deepEqual(slugifyMany(['Foo Bar', 'foo bar', 'Baz!', ' '.repeat(3)]), ['foo-bar', 'foo-bar-2', 'baz']);
+	assert.deepEqual(slugifyMany([]), []);
 });
 
 test('counter', () => {

@@ -6,6 +6,33 @@ Useful for URLs, filenames, and IDs.
 
 It handles most major languages, including [German (umlauts)](https://en.wikipedia.org/wiki/Germanic_umlaut), Vietnamese, Arabic, Russian, [and more](https://github.com/sindresorhus/transliterate#supported-languages).
 
+## ONGIKAN variant
+
+This repository is an **ONGIKAN variant fork** of the upstream [`sindresorhus/slugify`](https://github.com/sindresorhus/slugify) package.
+
+### Upstream source
+
+- Upstream repository: [sindresorhus/slugify](https://github.com/sindresorhus/slugify)
+- Upstream version: `4.0.1`
+- Upstream commit: [`99b35c2b0d6ccfad2b96ba9ce6997c6365b9a4b7`](https://github.com/sindresorhus/slugify/commit/99b35c2b0d6ccfad2b96ba9ce6997c6365b9a4b7)
+- Upstream license: [MIT](https://github.com/sindresorhus/slugify/blob/main/license) — Copyright (c) Sindre Sorhus <sindresorhus@gmail.com> (https://sindresorhus.com)
+- The upstream `LICENSE` file and copyright notice are retained in this repo's [`license`](./license) file.
+
+### Changes relative to upstream
+
+All changes are additive; upstream default behavior is unchanged unless the new options are enabled.
+
+1. **New `preserveTrailingUnderscore` option** — preserve a trailing underscore, symmetric to the existing `preserveLeadingUnderscore`.
+   - `index.js:87` (option default), `index.js:97` (preservation flag), `index.js:162`–`index.js:164` (re-append trailing `_`)
+   - Type declaration: `index.d.ts:132` (`preserveTrailingUnderscore`)
+2. **New `preserveLeadingDash` option** — preserve a leading dash, symmetric to the existing `preserveTrailingDash`.
+   - `index.js:88` (option default), `index.js:98` (preservation flag), `index.js:158`–`index.js:160` (re-prepend leading `-`)
+   - Type declaration: `index.d.ts:150` (`preserveLeadingDash`)
+3. **New `slugifyMany(strings, options?)` export** — slugify an array of strings with a shared counter; duplicate inputs receive a numbered suffix (`foo`, `foo-2`, …), and slugs that reduce to an empty string are dropped.
+   - `index.js:212`–`index.js:216`
+   - Type declaration: `index.d.ts:343` (`slugifyMany` signature)
+   - Tests: `test.js` (`trailing underscore`, `leading dash`, `slugifyMany` cases)
+
 ## Install
 
 ```sh
@@ -170,6 +197,30 @@ slugify('_foo_bar', {preserveLeadingUnderscore: true});
 //=> '_foo-bar'
 ```
 
+##### preserveTrailingUnderscore
+
+Type: `boolean`\
+Default: `false`
+
+If your string ends with an underscore, it will be preserved in the slugified string.
+
+```js
+slugify('foo_bar_', {preserveTrailingUnderscore: true});
+//=> 'foo-bar_'
+```
+
+##### preserveLeadingDash
+
+Type: `boolean`\
+Default: `false`
+
+If your string starts with a dash, it will be preserved in the slugified string.
+
+```js
+slugify('-foo bar', {preserveLeadingDash: true});
+//=> '-foo-bar'
+```
+
 ##### preserveTrailingDash
 
 Type: `boolean`\
@@ -285,6 +336,17 @@ If, for example, you have a document with multiple sections where each subsectio
 ```
 
 You can then use `slugifyWithCounter()` to generate unique HTML `id`'s to ensure anchors will link to the right headline.
+
+### slugifyMany(strings, options?)
+
+Slugify an array of strings with a shared counter. Duplicate inputs receive a numbered suffix (`foo`, `foo-2`, …), and slugs that reduce to an empty string are dropped.
+
+```js
+import {slugifyMany} from '@sindresorhus/slugify';
+
+slugifyMany(['Foo Bar', 'foo bar', 'Baz!']);
+//=> ['foo-bar', 'foo-bar-2', 'baz']
+```
 
 ### slugify.reset()
 

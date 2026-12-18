@@ -84,6 +84,8 @@ export default function slugify(string, options) {
 		decamelize: true,
 		customReplacements: [],
 		preserveLeadingUnderscore: false,
+		preserveTrailingUnderscore: false,
+		preserveLeadingDash: false,
 		preserveTrailingDash: false,
 		preserveCharacters: [],
 		transliterate: true,
@@ -92,6 +94,8 @@ export default function slugify(string, options) {
 	};
 
 	const shouldPrependUnderscore = options.preserveLeadingUnderscore && string.startsWith('_');
+	const shouldAppendUnderscore = options.preserveTrailingUnderscore && string.endsWith('_');
+	const shouldPrependDash = options.preserveLeadingDash && string.startsWith('-');
 	const shouldAppendDash = options.preserveTrailingDash && string.endsWith('-');
 
 	let {customReplacements} = options;
@@ -151,6 +155,14 @@ export default function slugify(string, options) {
 		string = `_${string}`;
 	}
 
+	if (shouldPrependDash && !string.startsWith('-')) {
+		string = `-${string}`;
+	}
+
+	if (shouldAppendUnderscore && !string.endsWith('_')) {
+		string += '_';
+	}
+
 	if (shouldAppendDash && !string.endsWith('-')) {
 		string += '-';
 	}
@@ -194,4 +206,12 @@ export function slugifyWithCounter() {
 	};
 
 	return countable;
+}
+
+// Slugify an array of strings with a shared counter, so duplicate inputs get a numbered suffix (`foo`, `foo-2`, …). Slugs that reduce to an empty string are dropped from the result.
+export function slugifyMany(strings, options) {
+	const countingSlugify = slugifyWithCounter();
+	return strings
+		.map(string => countingSlugify(string, options))
+		.filter(Boolean);
 }

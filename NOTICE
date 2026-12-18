@@ -1,0 +1,17 @@
+NOTICE
+
+This project is based on / modified from the upstream project:
+
+  Upstream repository: sindresorhus/slugify
+  Upstream URL:        https://github.com/sindresorhus/slugify
+  Upstream version:    4.0.1
+  Upstream commit:     99b35c2b0d6ccfad2b96ba9ce6997c6365b9a4b7
+  Upstream license:    MIT
+
+Upstream copyright notice (retained from the upstream `license` file):
+
+  Copyright (c) Sindre Sorhus <sindresorhus@gmail.com> (https://sindresorhus.com)
+
+The upstream MIT license text is reproduced verbatim in the `license` file in this
+repository. All changes relative to the upstream are documented in `readme.md`
+under the "ONGIKAN variant" section.
